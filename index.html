@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ElevateX | Learn, Build & Grow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #E9E7F5;
+    --surface: #F2F0F8;
+    --card: #F7F5FA;
+    --purple: #7770B8;
+    --purple-dark: #625B9F;
+    --lavender: #D8D6EC;
+    --mint: #B9DAD5;
+    --pink: #F0E2E8;
+    --dark: #34334A;
+    --text: #69677F;
+    --border: #D9D6E8;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND DECORATION */
+
+.background-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.45;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatShape 9s ease-in-out infinite alternate;
+}
+
+.shape-one {
+    width: 350px;
+    height: 350px;
+    background: #C6BFE8;
+    top: 100px;
+    left: -180px;
+}
+
+.shape-two {
+    width: 300px;
+    height: 300px;
+    background: #B9DAD5;
+    bottom: 50px;
+    right: -150px;
+    animation-delay: 2s;
+}
+
+@keyframes floatShape {
+    from { transform: translateY(0); }
+    to { transform: translateY(45px); }
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(242, 240, 248, 0.93);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--purple);
+    bottom: -7px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--purple-dark);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.nav-btn {
+    background: var(--purple);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(98,91,159,0.25);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 650px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.hero-content {
+    max-width: 620px;
+    animation: slideUp 1s ease both;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(43px, 5vw, 66px);
+    line-height: 1.13;
+    font-weight: 700;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+    animation: textReveal 1.2s ease both;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #625B9F, #8981C4, #528F88);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+    to { background-position: 200% center; }
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 520px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    color: white;
+    background: var(--purple);
+    box-shadow: 0 8px 20px rgba(98,91,159,0.18);
+}
+
+.primary-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(98,91,159,0.3);
+}
+
+.secondary-btn {
+    color: var(--purple-dark);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+    background: var(--lavender);
+    transform: translateY(-5px);
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    width: 440px;
+    height: 420px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: slideUp 1.3s ease both;
+}
+
+.main-circle {
+    width: 245px;
+    height: 245px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D8D6EC, #B9DAD5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(98,91,159,0.15);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.main-circle span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 75px;
+    font-weight: 700;
+    color: var(--purple-dark);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+.floating-card {
+    position: absolute;
+    background: var(--card);
+    padding: 18px 22px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 35px rgba(52,51,74,0.09);
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+.card-one {
+    top: 35px;
+    right: 0;
+}
+
+.card-two {
+    bottom: 40px;
+    left: 0;
+    animation-delay: 1.5s;
+}
+
+.card-three {
+    right: 0;
+    bottom: 20px;
+    animation-delay: 2s;
+}
+
+.floating-card strong {
+    display: block;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.floating-card small {
+    color: var(--text);
+    font-size: 12px;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* STATS */
+
+.stats {
+    margin: 0 8%;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(52,51,74,0.04);
+}
+
+.stat h2 {
+    color: var(--purple-dark);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+}
+
+.stat p {
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* COMMON SECTION */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+    animation: slideUp 1s ease both;
+}
+
+.mini-title {
+    color: var(--purple-dark);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px;
+    margin: 13px 0;
+}
+
+.section-heading p {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* FEATURE CARDS */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: var(--surface);
+    padding: 30px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    transition: all 0.35s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(98,91,159,0.14);
+    border-color: #BDB7DD;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    font-size: 25px;
+    margin-bottom: 22px;
+    background: var(--lavender);
+}
+
+.feature-card:nth-child(2) .feature-icon,
+.feature-card:nth-child(5) .feature-icon {
+    background: var(--mint);
+}
+
+.feature-card:nth-child(3) .feature-icon,
+.feature-card:nth-child(6) .feature-icon {
+    background: var(--pink);
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.learn-more {
+    display: inline-block;
+    color: var(--purple-dark);
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.feature-card:hover .learn-more {
+    transform: translateX(5px);
+}
+
+/* CTA */
+
+.cta {
+    margin: 0 8% 90px;
+    padding: 65px 30px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #D8D6EC, #C9E3DE);
+    border: 1px solid var(--border);
+}
+
+.cta h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: var(--text);
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 45px 8% 25px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-content p {
+    color: var(--text);
+    margin-top: 12px;
+    max-width: 300px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--purple-dark);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    header { padding: 18px 5%; }
+    nav { gap: 13px; }
+    nav a { font-size: 12px; }
+    .hero { padding: 80px 5%; }
+    section { padding: 80px 5%; }
+    .features { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .nav-btn { display: none; }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 65px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons { justify-content: center; }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 420px;
+        transform: scale(0.9);
+        margin-top: -20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .features { grid-template-columns: 1fr; }
+
+    .section-heading h2 { font-size: 32px; }
+    .cta h2 { font-size: 29px; }
+
+    .footer-content { flex-direction: column; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-shape shape-one"></div>
+<div class="background-shape shape-two"></div>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        Elevate<span>X</span>
+    </a>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmaps.html">Roadmaps</a>
+        <a href="projects.html">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <a href="skills.html" class="nav-btn">Get Started →</a>
+
+</header>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">✦ YOUR FUTURE IN TECHNOLOGY STARTS HERE</span>
+
+        <h1>
+            Learn Skills.<br>
+            <span class="gradient-text">Build Your Future.</span>
+        </h1>
+
+        <p>
+            Explore technology, develop in-demand skills, discover
+            exciting opportunities and take the next step towards
+            your dream career with ElevateX.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="skills.html" class="primary-btn">
+                Explore Skills →
+            </a>
+
+            <a href="roadmaps.html" class="secondary-btn">
+                Explore Roadmaps
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="main-circle">
+            <span>EX</span>
+        </div>
+
+        <div class="floating-card card-one">
+            <strong>🚀 Career Growth</strong>
+            <small>Build your future</small>
+        </div>
+
+        <div class="floating-card card-two">
+            <strong>💡 Learn New Skills</strong>
+            <small>Grow every day</small>
+        </div>
+
+        <div class="floating-card card-three">
+            <strong>🎯 Opportunities</strong>
+            <small>Discover more</small>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <h2>01</h2>
+        <p>Explore New Skills</p>
+    </div>
+
+    <div class="stat">
+        <h2>02</h2>
+        <p>Build Real Projects</p>
+    </div>
+
+    <div class="stat">
+        <h2>03</h2>
+        <p>Discover Opportunities</p>
+    </div>
+
+</div>
+
+
+<!-- EXPLORE SECTION -->
+
+<section>
+
+    <div class="section-heading">
+
+        <span class="mini-title">WHAT YOU CAN EXPLORE</span>
+
+        <h2>
+            Everything You Need to
+            <span class="gradient-text">Grow</span>
+        </h2>
+
+        <p>
+            From learning technical skills to finding internships,
+            ElevateX brings useful resources together in one place.
+        </p>
+
+    </div>
+
+
+    <div class="features">
+
+        <a href="skills.html" class="feature-card">
+            <div class="feature-icon">💻</div>
+            <h3>Skill Explorer</h3>
+            <p>
+                Discover programming languages, development tools
+                and trending technologies to improve your skills.
+            </p>
+            <span class="learn-more">Explore Skills →</span>
+        </a>
+
+
+        <a href="roadmaps.html" class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>Career Roadmaps</h3>
+            <p>
+                Follow structured learning paths and understand
+                what you need to become a successful developer.
+            </p>
+            <span class="learn-more">View Roadmaps →</span>
+        </a>
+
+
+        <a href="projects.html" class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Project Ideas</h3>
+            <p>
+                Find practical project ideas to apply your knowledge
+                and build an impressive portfolio.
+            </p>
+            <span class="learn-more">Explore Projects →</span>
+        </a>
+
+
+        <a href="internships.html" class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Internship Opportunities</h3>
+            <p>
+                Discover internship opportunities, company career
+                pages and programs for students.
+            </p>
+            <span class="learn-more">Find Opportunities →</span>
+        </a>
+
+
+        <a href="resources.html" class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Learning Resources</h3>
+            <p>
+                Access useful websites, documentation, tutorials
+                and platforms to support your learning journey.
+            </p>
+            <span class="learn-more">Explore Resources →</span>
+        </a>
+
+
+        <a href="about.html" class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>About ElevateX</h3>
+            <p>
+                Learn about our vision, mission and purpose
+                behind creating this student-focused platform.
+            </p>
+            <span class="learn-more">Know More →</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<div class="cta">
+
+    <h2>
+        Your Tech Journey Starts
+        <span class="gradient-text">Today.</span>
+    </h2>
+
+    <p>
+        Take the first step towards learning, building and growing.
+    </p>
+
+    <a href="skills.html" class="primary-btn">
+        Start Exploring →
+    </a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <a href="index.html" class="logo">
+                Elevate<span>X</span>
+            </a>
+
+            <p>
+                A unified platform to explore skills, discover
+                opportunities and build a better future in technology.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="skills.html">Skills</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="projects.html">Projects</a>
+            <a href="internships.html">Internships</a>
+            <a href="resources.html">Resources</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ElevateX. Learn • Build • Grow.
+    </div>
+
+</footer>
+
+</body>
+</html>
