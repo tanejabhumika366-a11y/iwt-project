@@ -1,0 +1,886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElevateX | Tech Resources</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #E9E7F5;
+    --surface: #F2F0F8;
+    --card: #F7F5FA;
+    --purple: #7770B8;
+    --purple-dark: #625B9F;
+    --lavender: #D8D6EC;
+    --mint: #B9DAD5;
+    --pink: #F0E2E8;
+    --text: #34334A;
+    --muted: #69677F;
+    --border: #D9D6E8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(242, 240, 248, 0.96);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    position: absolute;
+    left: 7%;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--purple-dark);
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--text);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 0;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--purple-dark);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: var(--purple);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* HERO */
+
+.hero {
+    padding: 85px 8%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #E9E7F5, #E4E9F2, #F0E7EF);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: 0.5;
+    animation: float 7s ease-in-out infinite alternate;
+}
+
+.hero::before {
+    background: var(--lavender);
+    top: 0;
+    left: 8%;
+}
+
+.hero::after {
+    background: var(--mint);
+    bottom: 0;
+    right: 8%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: auto;
+    animation: fadeUp 1s ease both;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--purple-dark);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #625B9F, #9189C8, #5B9C94);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 28px;
+    background: var(--purple-dark);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.hero-btn:hover {
+    background: var(--purple);
+    transform: translateY(-4px);
+}
+
+/* QUICK NAVIGATION */
+
+.quick-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 25px 7%;
+    background: var(--surface);
+}
+
+.quick-links a {
+    padding: 9px 17px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    color: var(--purple-dark);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.quick-links a:hover {
+    background: var(--lavender);
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* RESOURCE CARDS */
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.resource-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    transition: 0.35s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 32px rgba(70, 65, 120, 0.11);
+    border-color: var(--purple);
+}
+
+.resource-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--lavender);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    margin-bottom: 17px;
+    transition: 0.3s;
+}
+
+.resource-card:hover .resource-icon {
+    transform: rotate(-7deg) scale(1.08);
+}
+
+.resource-card:nth-child(3n+2) .resource-icon {
+    background: var(--mint);
+}
+
+.resource-card:nth-child(3n) .resource-icon {
+    background: var(--pink);
+}
+
+.resource-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.resource-card p {
+    font-size: 14px;
+    color: var(--muted);
+    min-height: 65px;
+    margin-bottom: 18px;
+}
+
+.resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.resource-links a {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #EAE7F4;
+    color: var(--purple-dark);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.resource-links a:hover {
+    background: var(--purple-dark);
+    color: white;
+}
+
+/* FEATURE PANEL */
+
+.feature-panel {
+    margin: 10px 8% 65px;
+    padding: 38px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #D8D6EC, #D4E7E3);
+    text-align: center;
+}
+
+.feature-panel h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.feature-panel p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 20px;
+}
+
+.feature-panel a {
+    display: inline-block;
+    background: var(--purple-dark);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.feature-panel a:hover {
+    background: var(--purple);
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #DCD9EB;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--purple-dark);
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 18px 0;
+}
+
+.footer-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--purple-dark);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) scale(1);
+    }
+    to {
+        transform: translateY(25px) scale(1.1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .navbar {
+        padding: 17px 3%;
+    }
+
+    .logo {
+        left: 3%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        position: sticky;
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 4%;
+    }
+
+    .logo {
+        position: static;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 10px 17px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-panel {
+        margin: 10px 5% 50px;
+        padding: 30px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="index.html" class="logo">Elevate<span>X.</span></a>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmaps.html">Roadmaps</a>
+        <a href="projects.html">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="resources.html" class="active">Resources</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">YOUR DEVELOPER TOOLKIT</span>
+
+        <h1>
+            The Right Resources.<br>
+            <span>Unlimited Possibilities.</span>
+        </h1>
+
+        <p>
+            Discover useful websites, coding platforms, documentation,
+            developer tools and career resources to support your
+            technology journey.
+        </p>
+
+        <a href="#coding" class="hero-btn">Explore Resources</a>
+    </div>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick-links">
+    <a href="#coding">Coding Practice</a>
+    <a href="#documentation">Documentation</a>
+    <a href="#development">Developer Tools</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#career">Career Resources</a>
+</div>
+
+<!-- CODING PRACTICE -->
+<section class="section" id="coding">
+    <div class="section-heading">
+        <h2>Coding Practice Platforms</h2>
+        <p>Improve your programming and problem-solving skills.</p>
+    </div>
+
+    <div class="resource-grid">
+
+        <div class="resource-card">
+            <div class="resource-icon">💻</div>
+            <h3>LeetCode</h3>
+            <p>Practice data structures, algorithms and interview-style coding problems.</p>
+            <div class="resource-links">
+                <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">Visit LeetCode ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🏆</div>
+            <h3>HackerRank</h3>
+            <p>Practice programming in Python, C, Java, SQL and other languages.</p>
+            <div class="resource-links">
+                <a href="https://www.hackerrank.com/" target="_blank" rel="noopener noreferrer">Visit HackerRank ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">⚡</div>
+            <h3>CodeChef</h3>
+            <p>Participate in coding contests and improve your competitive programming skills.</p>
+            <div class="resource-links">
+                <a href="https://www.codechef.com/" target="_blank" rel="noopener noreferrer">Visit CodeChef ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🧩</div>
+            <h3>Codeforces</h3>
+            <p>Challenge yourself with algorithmic problems and competitive programming contests.</p>
+            <div class="resource-links">
+                <a href="https://codeforces.com/" target="_blank" rel="noopener noreferrer">Visit Codeforces ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🎯</div>
+            <h3>GeeksforGeeks</h3>
+            <p>Learn computer science concepts, programming and data structures.</p>
+            <div class="resource-links">
+                <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">Visit GFG ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📚</div>
+            <h3>Programiz</h3>
+            <p>Learn programming fundamentals with beginner-friendly tutorials and examples.</p>
+            <div class="resource-links">
+                <a href="https://www.programiz.com/" target="_blank" rel="noopener noreferrer">Visit Programiz ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DOCUMENTATION -->
+<section class="section" id="documentation" style="background:#F2F0F8;">
+    <div class="section-heading">
+        <h2>Official Documentation</h2>
+        <p>Learn directly from the official documentation of popular technologies.</p>
+    </div>
+
+    <div class="resource-grid">
+
+        <div class="resource-card">
+            <div class="resource-icon">🐍</div>
+            <h3>Python Docs</h3>
+            <p>Explore Python syntax, built-in functions, libraries and official tutorials.</p>
+            <div class="resource-links">
+                <a href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">Python Docs ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🌐</div>
+            <h3>MDN Web Docs</h3>
+            <p>Understand HTML, CSS, JavaScript and modern web development.</p>
+            <div class="resource-links">
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Explore MDN ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">⚛️</div>
+            <h3>React Documentation</h3>
+            <p>Learn React concepts and build interactive user interfaces.</p>
+            <div class="resource-links">
+                <a href="https://react.dev/" target="_blank" rel="noopener noreferrer">React Docs ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">☕</div>
+            <h3>Java Documentation</h3>
+            <p>Explore Java language features, APIs and development guides.</p>
+            <div class="resource-links">
+                <a href="https://docs.oracle.com/en/java/" target="_blank" rel="noopener noreferrer">Java Docs ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🗄️</div>
+            <h3>MySQL Documentation</h3>
+            <p>Understand databases, SQL queries and database management.</p>
+            <div class="resource-links">
+                <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">MySQL Docs ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🐧</div>
+            <h3>Linux Documentation</h3>
+            <p>Learn about Linux commands, system administration and open-source tools.</p>
+            <div class="resource-links">
+                <a href="https://www.kernel.org/doc/html/latest/" target="_blank" rel="noopener noreferrer">Linux Docs ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DEVELOPER TOOLS -->
+<section class="section" id="development">
+    <div class="section-heading">
+        <h2>Developer Tools</h2>
+        <p>Useful tools to make your development workflow easier.</p>
+    </div>
+
+    <div class="resource-grid">
+
+        <div class="resource-card">
+            <div class="resource-icon">🐙</div>
+            <h3>GitHub</h3>
+            <p>Store your code, manage repositories and collaborate with developers.</p>
+            <div class="resource-links">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a>
+                <a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">Learn GitHub ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📝</div>
+            <h3>Visual Studio Code</h3>
+            <p>A popular code editor with extensions and development features.</p>
+            <div class="resource-links">
+                <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">Get VS Code ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🎨</div>
+            <h3>Figma</h3>
+            <p>Design website layouts, user interfaces and prototypes.</p>
+            <div class="resource-links">
+                <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer">Explore Figma ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📮</div>
+            <h3>Postman</h3>
+            <p>Test APIs and understand how applications communicate with servers.</p>
+            <div class="resource-links">
+                <a href="https://www.postman.com/" target="_blank" rel="noopener noreferrer">Explore Postman ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">☁️</div>
+            <h3>Replit</h3>
+            <p>Write and run code in an online development environment.</p>
+            <div class="resource-links">
+                <a href="https://replit.com/" target="_blank" rel="noopener noreferrer">Open Replit ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🧪</div>
+            <h3>CodePen</h3>
+            <p>Experiment with HTML, CSS and JavaScript in your browser.</p>
+            <div class="resource-links">
+                <a href="https://codepen.io/" target="_blank" rel="noopener noreferrer">Open CodePen ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" id="certifications" style="background:#F2F0F8;">
+    <div class="section-heading">
+        <h2>Learning & Certifications</h2>
+        <p>Find structured courses and learning opportunities.</p>
+    </div>
+
+    <div class="resource-grid">
+
+        <div class="resource-card">
+            <div class="resource-icon">🎓</div>
+            <h3>Coursera</h3>
+            <p>Explore courses and professional certificates from universities and companies.</p>
+            <div class="resource-links">
+                <a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Explore Courses ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📖</div>
+            <h3>freeCodeCamp</h3>
+            <p>Learn web development, Python and other technical skills through practical lessons.</p>
+            <div class="resource-links">
+                <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">☁️</div>
+            <h3>AWS Skill Builder</h3>
+            <p>Explore cloud computing courses and AWS learning resources.</p>
+            <div class="resource-links">
+                <a href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">Explore AWS ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🪟</div>
+            <h3>Microsoft Learn</h3>
+            <p>Learn about Azure, AI, development and Microsoft technologies.</p>
+            <div class="resource-links">
+                <a href="https://learn.microsoft.com/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🤖</div>
+            <h3>Google AI</h3>
+            <p>Discover AI learning resources, tools and educational material.</p>
+            <div class="resource-links">
+                <a href="https://ai.google/education/" target="_blank" rel="noopener noreferrer">Explore Google AI ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📊</div>
+            <h3>Kaggle</h3>
+            <p>Practice data science and machine learning using datasets and notebooks.</p>
+            <div class="resource-links">
+                <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Explore Kaggle ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CAREER RESOURCES -->
+<section class="section" id="career">
+    <div class="section-heading">
+        <h2>Career & Community Resources</h2>
+        <p>Connect with opportunities and developer communities.</p>
+    </div>
+
+    <div class="resource-grid">
+
+        <div class="resource-card">
+            <div class="resource-icon">💼</div>
+            <h3>LinkedIn</h3>
+            <p>Build your professional profile, connect with people and discover jobs.</p>
+            <div class="resource-links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🚀</div>
+            <h3>Devpost</h3>
+            <p>Discover hackathons, showcase projects and connect with builders.</p>
+            <div class="resource-links">
+                <a href="https://devpost.com/" target="_blank" rel="noopener noreferrer">Explore Devpost ↗</a>
+            </div>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">🌍</div>
+            <h3>Google Summer of Code</h3>
+            <p>Explore a global open-source program for new contributors.</p>
+            <div class="resource-links">
+                <a href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener noreferrer">Explore GSoC ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="feature-panel">
+    <h2>Keep Exploring. Keep Growing.</h2>
+    <p>
+        The best developers never stop learning. Use these resources
+        to practice, build projects and develop your technical skills.
+    </p>
+    <a href="projects.html">Explore Project Ideas ↗</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>ElevateX.</h2>
+    <p>A unified platform for learning, building and growing in technology.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmaps.html">Roadmaps</a>
+        <a href="projects.html">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <p>© 2026 ElevateX. Keep Learning. Keep Growing.</p>
+</footer>
+
+</body>
+</html>
