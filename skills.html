@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skill Explorer | ElevateX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #E9E7F5;
+    --surface: #F2F0F8;
+    --card: #F7F5FA;
+    --purple: #7770B8;
+    --purple-dark: #625B9F;
+    --lavender: #D8D6EC;
+    --mint: #B9DAD5;
+    --pink: #F0E2E8;
+    --dark: #34334A;
+    --text: #69677F;
+    --border: #D9D6E8;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: 0.4;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatShape 9s ease-in-out infinite alternate;
+}
+
+.shape-one {
+    width: 350px;
+    height: 350px;
+    background: #C6BFE8;
+    top: 100px;
+    left: -180px;
+}
+
+.shape-two {
+    width: 300px;
+    height: 300px;
+    background: #B9DAD5;
+    bottom: 50px;
+    right: -150px;
+    animation-delay: 2s;
+}
+
+@keyframes floatShape {
+    from { transform: translateY(0); }
+    to { transform: translateY(45px); }
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(242,240,248,0.93);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--purple);
+    bottom: -7px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--purple-dark);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.nav-btn {
+    background: var(--purple);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 90px 8% 65px;
+    animation: slideUp 1s ease both;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    animation: textReveal 1.2s ease both;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #625B9F, #8981C4, #528F88);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+    to { background-position: 200% center; }
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CATEGORY NAVIGATION */
+
+.category-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 8% 50px;
+}
+
+.category-bar a {
+    text-decoration: none;
+    color: var(--purple-dark);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.category-bar a:hover {
+    background: var(--purple);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* SKILLS SECTION */
+
+.skills-section {
+    padding: 35px 8% 90px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* SKILL GRID */
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.skill-card {
+    background: var(--surface);
+    padding: 27px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    transition: all 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 290px;
+    animation: slideUp 0.8s ease both;
+}
+
+.skill-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 35px rgba(98,91,159,0.14);
+    border-color: #BDB7DD;
+}
+
+.skill-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--lavender);
+    font-size: 27px;
+    margin-bottom: 18px;
+    transition: transform 0.35s ease;
+}
+
+.skill-card:hover .skill-icon {
+    transform: rotate(-7deg) scale(1.08);
+}
+
+.skill-card:nth-child(3n+2) .skill-icon {
+    background: var(--mint);
+}
+
+.skill-card:nth-child(3n) .skill-icon {
+    background: var(--pink);
+}
+
+.skill-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 17px;
+}
+
+.level {
+    display: inline-block;
+    width: fit-content;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.skill-card:nth-child(3n+2) .level {
+    background: var(--mint);
+    color: #356C64;
+}
+
+.skill-card:nth-child(3n) .level {
+    background: var(--pink);
+    color: #865B70;
+}
+
+.skill-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: auto;
+}
+
+.learn-btn {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.learn-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(98,91,159,0.2);
+}
+
+.practice-btn {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    text-decoration: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.practice-btn:hover {
+    background: var(--mint);
+    transform: translateY(-3px);
+}
+
+/* LEARNING TIP */
+
+.learning-tip {
+    margin: 0 8% 90px;
+    padding: 35px;
+    background: linear-gradient(120deg, #D8D6EC, #C9E3DE);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.learning-tip h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.learning-tip p {
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.tip-icon {
+    font-size: 50px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 45px 8% 25px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-content p {
+    color: var(--text);
+    margin-top: 12px;
+    max-width: 300px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--purple-dark);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .skills-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 5% 45px;
+    }
+
+    .category-bar {
+        padding: 0 5% 40px;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-tip {
+        margin-left: 5%;
+        margin-right: 5%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-shape shape-one"></div>
+<div class="background-shape shape-two"></div>
+
+
+<!-- NAVBAR -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        Elevate<span>X</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="skills.html" class="active">Skills</a>
+        <a href="roadmaps.html">Roadmaps</a>
+        <a href="projects.html">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <a href="internships.html" class="nav-btn">Explore Careers →</a>
+
+</header>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <span class="tag">✦ DISCOVER • LEARN • IMPROVE</span>
+
+    <h1>
+        Explore Skills.<br>
+        <span class="gradient-text">Unlock Your Potential.</span>
+    </h1>
+
+    <p>
+        Choose a technology you want to learn. Explore beginner-friendly
+        tutorials, official documentation and practice platforms.
+        Start building your knowledge one skill at a time.
+    </p>
+
+</div>
+
+
+<!-- CATEGORY NAVIGATION -->
+
+<div class="category-bar">
+
+    <a href="#programming">Programming</a>
+    <a href="#web">Web Development</a>
+    <a href="#data">Data & AI</a>
+    <a href="#cloud">Cloud & Tools</a>
+    <a href="#security">Cybersecurity</a>
+
+</div>
+
+
+<!-- PROGRAMMING -->
+
+<section class="skills-section" id="programming">
+
+    <div class="section-heading">
+        <h2>01. Programming Languages</h2>
+        <p>Build your coding foundation with popular programming languages.</p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Learn Python fundamentals, variables, loops, functions, OOP and real-world programming.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.w3schools.com/python/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.programiz.com/python-programming" target="_blank" rel="noopener noreferrer">Tutorial</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">©️</div>
+            <h3>C Programming</h3>
+            <p>Understand programming logic, arrays, pointers, functions and memory concepts.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.programiz.com/c-programming" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.w3schools.com/c/" target="_blank" rel="noopener noreferrer">Tutorial</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">☕</div>
+            <h3>Java</h3>
+            <p>Explore Java syntax, object-oriented programming, classes and application development.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.w3schools.com/java/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://dev.java/learn/" target="_blank" rel="noopener noreferrer">Official Learn</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚙️</div>
+            <h3>C++</h3>
+            <p>Learn C++ programming, object-oriented concepts, STL and problem-solving techniques.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.learncpp.com/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.w3schools.com/cpp/" target="_blank" rel="noopener noreferrer">Tutorial</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🗄️</div>
+            <h3>SQL & Databases</h3>
+            <p>Understand databases, queries, tables, joins and how applications store information.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.w3schools.com/sql/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">Practice SQL</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🧠</div>
+            <h3>Data Structures & Algorithms</h3>
+            <p>Develop problem-solving skills through arrays, linked lists, sorting and searching.</p>
+            <span class="level">Beginner to Advanced</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.codechef.com/learn" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">Practice DSA</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WEB DEVELOPMENT -->
+
+<section class="skills-section" id="web">
+
+    <div class="section-heading">
+        <h2>02. Web Development</h2>
+        <p>Learn how to design, develop and build modern websites.</p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Learn webpage structure, elements, forms, links, tables and semantic HTML.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.w3schools.com/html/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener noreferrer">MDN Guide</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Master styling, layouts, Flexbox, Grid, responsive design and animations.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Guide</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Learn programming for websites, interactive interfaces, events and dynamic content.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://javascript.info/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.w3schools.com/js/" target="_blank" rel="noopener noreferrer">Tutorial</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚛️</div>
+            <h3>React</h3>
+            <p>Explore components, props, state and modern frontend application development.</p>
+            <span class="level">Intermediate</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.w3schools.com/react/" target="_blank" rel="noopener noreferrer">Tutorial</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DATA AND AI -->
+
+<section class="skills-section" id="data">
+
+    <div class="section-heading">
+        <h2>03. Data Science & Artificial Intelligence</h2>
+        <p>Explore data analysis, machine learning and artificial intelligence.</p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Understand AI concepts, applications, intelligent systems and responsible AI.</p>
+            <span class="level">Beginner to Intermediate</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.ibm.com/skills/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://ai.google/education/" target="_blank" rel="noopener noreferrer">Google AI</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">📊</div>
+            <h3>Machine Learning</h3>
+            <p>Learn algorithms, model training, prediction and the fundamentals of machine learning.</p>
+            <span class="level">Intermediate</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Kaggle Learn</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">📈</div>
+            <h3>Data Science</h3>
+            <p>Explore data analysis, visualization, statistics and Python-based data science.</p>
+            <span class="level">Beginner to Intermediate</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://pandas.pydata.org/docs/" target="_blank" rel="noopener noreferrer">Pandas Docs</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CLOUD AND TOOLS -->
+
+<section class="skills-section" id="cloud">
+
+    <div class="section-heading">
+        <h2>04. Cloud Computing & Developer Tools</h2>
+        <p>Learn the technologies developers use to build and manage software.</p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">☁️</div>
+            <h3>Cloud Computing</h3>
+            <p>Understand cloud concepts, storage, computing and cloud infrastructure.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://learn.microsoft.com/en-us/training/azure/" target="_blank" rel="noopener noreferrer">Azure Learn</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🐙</div>
+            <h3>Git & GitHub</h3>
+            <p>Learn version control, repositories, commits, branches and collaboration.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">Git Docs</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🐧</div>
+            <h3>Linux</h3>
+            <p>Understand Linux commands, file systems, permissions and terminal basics.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://ubuntu.com/tutorials" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://linuxjourney.com/" target="_blank" rel="noopener noreferrer">Linux Journey</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CYBERSECURITY -->
+
+<section class="skills-section" id="security">
+
+    <div class="section-heading">
+        <h2>05. Cybersecurity</h2>
+        <p>Understand digital security, networks and ways to protect systems.</p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🔐</div>
+            <h3>Cybersecurity Fundamentals</h3>
+            <p>Learn security basics, common threats, safe practices and system protection.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://skillsforall.com/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.cisco.com/site/us/en/learn/training-certifications/training/index.html" target="_blank" rel="noopener noreferrer">Cisco Training</a>
+            </div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🌍</div>
+            <h3>Computer Networking</h3>
+            <p>Understand IP addresses, protocols, network devices and internet communication.</p>
+            <span class="level">Beginner Friendly</span>
+            <div class="skill-links">
+                <a class="learn-btn" href="https://skillsforall.com/" target="_blank" rel="noopener noreferrer">Learn Now ↗</a>
+                <a class="practice-btn" href="https://www.cloudflare.com/learning/" target="_blank" rel="noopener noreferrer">Cloudflare Learn</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LEARNING TIP -->
+
+<div class="learning-tip">
+
+    <div>
+        <h2>💡 A small tip for your learning journey</h2>
+        <p>
+            Don't try to learn everything at once. Choose one skill,
+            complete its basics, practise regularly and build a small
+            project before moving to the next technology.
+        </p>
+    </div>
+
+    <div class="tip-icon">🚀</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a href="index.html" class="logo">
+                Elevate<span>X</span>
+            </a>
+
+            <p>
+                A unified platform to explore skills, discover
+                opportunities and build a better future in technology.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="skills.html">Skills</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="projects.html">Projects</a>
+            <a href="internships.html">Internships</a>
+            <a href="resources.html">Resources</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ElevateX. Learn • Build • Grow.
+    </div>
+
+</footer>
+
+</body>
+</html>
