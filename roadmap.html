@@ -1,0 +1,983 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Roadmaps | ElevateX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #E9E7F5;
+    --surface: #F2F0F8;
+    --card: #F7F5FA;
+    --purple: #7770B8;
+    --purple-dark: #625B9F;
+    --lavender: #D8D6EC;
+    --mint: #B9DAD5;
+    --pink: #F0E2E8;
+    --dark: #34334A;
+    --text: #69677F;
+    --border: #D9D6E8;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: .4;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatShape 9s ease-in-out infinite alternate;
+}
+
+.shape-one {
+    width: 350px;
+    height: 350px;
+    background: #C6BFE8;
+    top: 100px;
+    left: -180px;
+}
+
+.shape-two {
+    width: 300px;
+    height: 300px;
+    background: #B9DAD5;
+    bottom: 50px;
+    right: -150px;
+    animation-delay: 2s;
+}
+
+@keyframes floatShape {
+    from { transform: translateY(0); }
+    to { transform: translateY(45px); }
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(242,240,248,.93);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    transition: color .3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--purple);
+    bottom: -7px;
+    left: 0;
+    transition: width .3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--purple-dark);
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+.nav-btn {
+    background: var(--purple);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.nav-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 85px 8% 55px;
+    animation: slideUp 1s ease both;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    animation: textReveal 1.2s ease both;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #625B9F, #8981C4, #528F88);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientMove 5s linear infinite;
+}
+
+.hero p {
+    max-width: 690px;
+    margin: auto;
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+@keyframes gradientMove {
+    to { background-position: 200% center; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textReveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* QUICK LINKS */
+
+.quick-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 8% 55px;
+}
+
+.quick-links a {
+    text-decoration: none;
+    color: var(--purple-dark);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.quick-links a:hover {
+    background: var(--purple);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* ROADMAP SECTION */
+
+.roadmaps {
+    padding: 25px 8% 90px;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.roadmap-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    transition: .35s ease;
+}
+
+.roadmap-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(98,91,159,.13);
+    border-color: #BDB7DD;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.roadmap-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--lavender);
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.roadmap-card:nth-child(even) .roadmap-icon {
+    background: var(--mint);
+}
+
+.roadmap-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+}
+
+.level {
+    display: inline-block;
+    background: var(--pink);
+    color: #865B70;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 7px;
+}
+
+.roadmap-card:nth-child(even) .level {
+    background: var(--mint);
+    color: #356C64;
+}
+
+.roadmap-card > p {
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 23px;
+}
+
+/* ROADMAP STEPS */
+
+.steps-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin-bottom: 15px;
+}
+
+.steps {
+    border-left: 2px solid #C9C4E4;
+    margin-left: 8px;
+    padding-left: 22px;
+    margin-bottom: 25px;
+}
+
+.step {
+    position: relative;
+    margin-bottom: 17px;
+}
+
+.step:last-child {
+    margin-bottom: 0;
+}
+
+.step::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--purple);
+    border: 3px solid var(--surface);
+    transition: .3s;
+}
+
+.roadmap-card:hover .step::before {
+    background: #528F88;
+}
+
+.step h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.step p {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.resource-link {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--purple);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.resource-link:hover {
+    background: var(--purple-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(98,91,159,.2);
+}
+
+/* ROADMAP ADVICE */
+
+.advice {
+    margin: 0 8% 90px;
+    padding: 40px;
+    background: linear-gradient(120deg, #D8D6EC, #C9E3DE);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.advice h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.advice p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 45px 8% 25px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-content p {
+    color: var(--text);
+    margin-top: 12px;
+    max-width: 300px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--purple-dark);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    text-align: center;
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    header { padding: 18px 5%; }
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
+    .roadmaps { padding-left: 5%; padding-right: 5%; }
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .nav-btn { display: none; }
+
+    .hero { padding: 65px 5% 45px; }
+
+    .quick-links { padding: 0 5% 40px; }
+
+    .roadmap-grid { grid-template-columns: 1fr; }
+
+    .advice {
+        margin-left: 5%;
+        margin-right: 5%;
+        padding: 30px 20px;
+    }
+
+    .section-title h2 { font-size: 25px; }
+
+    .footer-content { flex-direction: column; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-shape shape-one"></div>
+<div class="background-shape shape-two"></div>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <a href="index.html" class="logo">Elevate<span>X</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="roadmaps.html" class="active">Roadmaps</a>
+        <a href="projects.html">Projects</a>
+        <a href="internships.html">Internships</a>
+        <a href="resources.html">Resources</a>
+        <a href="about.html">About</a>
+    </nav>
+
+    <a href="skills.html" class="nav-btn">Explore Skills →</a>
+
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <span class="tag">✦ PLAN YOUR CAREER JOURNEY</span>
+
+    <h1>
+        Your Career.<br>
+        <span class="gradient-text">Your Roadmap.</span>
+    </h1>
+
+    <p>
+        Confused about what to learn next? Explore structured career
+        roadmaps that guide you from beginner-level knowledge to
+        industry-ready skills. Follow each step and learn at your pace.
+    </p>
+
+</div>
+
+<!-- QUICK NAVIGATION -->
+
+<div class="quick-links">
+    <a href="#python">Python Developer</a>
+    <a href="#webdev">Web Developer</a>
+    <a href="#software">Software Engineer</a>
+    <a href="#ai">AI / ML Engineer</a>
+    <a href="#data">Data Analyst</a>
+    <a href="#cloud">Cloud Engineer</a>
+</div>
+
+
+<!-- ROADMAPS -->
+
+<section class="roadmaps">
+
+    <div class="section-title">
+        <h2>Explore Career Paths</h2>
+        <p>Choose a career and follow its learning journey step by step.</p>
+    </div>
+
+    <div class="roadmap-grid">
+
+        <!-- PYTHON DEVELOPER -->
+
+        <article class="roadmap-card" id="python">
+
+            <div class="card-top">
+                <div class="roadmap-icon">🐍</div>
+                <div>
+                    <h3>Python Developer</h3>
+                    <span class="level">Beginner to Advanced</span>
+                </div>
+            </div>
+
+            <p>
+                Learn Python programming and build applications,
+                automation tools and backend projects.
+            </p>
+
+            <div class="steps-title">YOUR LEARNING JOURNEY</div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h4>Step 1: Python Basics</h4>
+                    <p>Variables, data types, loops, conditions and functions.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 2: Core Python</h4>
+                    <p>Lists, dictionaries, OOP, modules and file handling.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 3: Problem Solving</h4>
+                    <p>DSA, algorithms and coding practice.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 4: Build Projects</h4>
+                    <p>Create automation tools, applications and APIs.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 5: Portfolio & GitHub</h4>
+                    <p>Publish projects and contribute to open source.</p>
+                </div>
+
+            </div>
+
+            <a class="resource-link" href="https://roadmap.sh/python" target="_blank" rel="noopener noreferrer">
+                Explore Full Roadmap ↗
+            </a>
+
+        </article>
+
+
+        <!-- WEB DEVELOPER -->
+
+        <article class="roadmap-card" id="webdev">
+
+            <div class="card-top">
+                <div class="roadmap-icon">🌐</div>
+                <div>
+                    <h3>Full Stack Web Developer</h3>
+                    <span class="level">Beginner to Advanced</span>
+                </div>
+            </div>
+
+            <p>
+                Learn how to create complete websites with frontend,
+                backend and database technologies.
+            </p>
+
+            <div class="steps-title">YOUR LEARNING JOURNEY</div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h4>Step 1: HTML & CSS</h4>
+                    <p>Website structure, styling and responsive layouts.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 2: JavaScript</h4>
+                    <p>Programming, DOM, events and asynchronous concepts.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 3: Frontend Framework</h4>
+                    <p>React, components and application development.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 4: Backend</h4>
+                    <p>Node.js, Express and server-side development.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 5: Database & Deployment</h4>
+                    <p>SQL, databases, APIs and hosting applications.</p>
+                </div>
+
+            </div>
+
+            <a class="resource-link" href="https://roadmap.sh/full-stack" target="_blank" rel="noopener noreferrer">
+                Explore Full Roadmap ↗
+            </a>
+
+        </article>
+
+
+        <!-- SOFTWARE ENGINEER -->
+
+        <article class="roadmap-card" id="software">
+
+            <div class="card-top">
+                <div class="roadmap-icon">💻</div>
+                <div>
+                    <h3>Software Engineer</h3>
+                    <span class="level">Beginner to Advanced</span>
+                </div>
+            </div>
+
+            <p>
+                Develop the technical foundation needed to design,
+                build, test and maintain software applications.
+            </p>
+
+            <div class="steps-title">YOUR LEARNING JOURNEY</div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h4>Step 1: Programming</h4>
+                    <p>Learn C, C++, Java or Python fundamentals.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 2: Data Structures & Algorithms</h4>
+                    <p>Arrays, linked lists, trees, graphs and complexity.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 3: Computer Science Fundamentals</h4>
+                    <p>Operating systems, DBMS and computer networks.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 4: Development & Tools</h4>
+                    <p>Git, GitHub, APIs, testing and software design.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 5: Projects & Interviews</h4>
+                    <p>Build projects, practise coding and prepare for interviews.</p>
+                </div>
+
+            </div>
+
+            <a class="resource-link" href="https://roadmap.sh/software-engineer" target="_blank" rel="noopener noreferrer">
+                Explore Full Roadmap ↗
+            </a>
+
+        </article>
+
+
+        <!-- AI ML ENGINEER -->
+
+        <article class="roadmap-card" id="ai">
+
+            <div class="card-top">
+                <div class="roadmap-icon">🤖</div>
+                <div>
+                    <h3>AI / ML Engineer</h3>
+                    <span class="level">Intermediate to Advanced</span>
+                </div>
+            </div>
+
+            <p>
+                Understand artificial intelligence and machine learning
+                to build intelligent applications and models.
+            </p>
+
+            <div class="steps-title">YOUR LEARNING JOURNEY</div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h4>Step 1: Python Programming</h4>
+                    <p>Learn Python, functions, OOP and libraries.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 2: Mathematics</h4>
+                    <p>Linear algebra, probability, statistics and calculus.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 3: Data Handling</h4>
+                    <p>NumPy, Pandas and data visualization.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 4: Machine Learning</h4>
+                    <p>Algorithms, model training and evaluation.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 5: Deep Learning & Projects</h4>
+                    <p>Neural networks, AI applications and deployment.</p>
+                </div>
+
+            </div>
+
+            <a class="resource-link" href="https://roadmap.sh/ai-engineer" target="_blank" rel="noopener noreferrer">
+                Explore Full Roadmap ↗
+            </a>
+
+        </article>
+
+
+        <!-- DATA ANALYST -->
+
+        <article class="roadmap-card" id="data">
+
+            <div class="card-top">
+                <div class="roadmap-icon">📊</div>
+                <div>
+                    <h3>Data Analyst</h3>
+                    <span class="level">Beginner to Intermediate</span>
+                </div>
+            </div>
+
+            <p>
+                Learn how to collect, clean, analyse and visualize data
+                to support business decisions.
+            </p>
+
+            <div class="steps-title">YOUR LEARNING JOURNEY</div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h4>Step 1: Excel</h4>
+                    <p>Spreadsheets, formulas and data organization.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 2: SQL</h4>
+                    <p>Queries, joins, filtering and databases.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 3: Python</h4>
+                    <p>NumPy, Pandas and data cleaning.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 4: Data Visualization</h4>
+                    <p>Charts, dashboards and Power BI.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 5: Projects</h4>
+                    <p>Analyse real datasets and build a portfolio.</p>
+                </div>
+
+            </div>
+
+            <a class="resource-link" href="https://roadmap.sh/data-analyst" target="_blank" rel="noopener noreferrer">
+                Explore Full Roadmap ↗
+            </a>
+
+        </article>
+
+
+        <!-- CLOUD ENGINEER -->
+
+        <article class="roadmap-card" id="cloud">
+
+            <div class="card-top">
+                <div class="roadmap-icon">☁️</div>
+                <div>
+                    <h3>Cloud Engineer</h3>
+                    <span class="level">Intermediate to Advanced</span>
+                </div>
+            </div>
+
+            <p>
+                Learn cloud infrastructure, deployment and tools
+                used to manage modern applications.
+            </p>
+
+            <div class="steps-title">YOUR LEARNING JOURNEY</div>
+
+            <div class="steps">
+
+                <div class="step">
+                    <h4>Step 1: IT Fundamentals</h4>
+                    <p>Networking, operating systems and Linux.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 2: Cloud Basics</h4>
+                    <p>Understand cloud models, services and architecture.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 3: Cloud Platform</h4>
+                    <p>Learn AWS, Microsoft Azure or Google Cloud.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 4: DevOps Tools</h4>
+                    <p>Git, Docker, CI/CD and infrastructure basics.</p>
+                </div>
+
+                <div class="step">
+                    <h4>Step 5: Projects & Deployment</h4>
+                    <p>Deploy applications and practise cloud architecture.</p>
+                </div>
+
+            </div>
+
+            <a class="resource-link" href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer">
+                Explore Full Roadmap ↗
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ADVICE -->
+
+<div class="advice">
+
+    <h2>Build Your Skills One Step at a Time 🚀</h2>
+
+    <p>
+        You don't need to learn every technology together.
+        Choose one career direction, build strong fundamentals,
+        practise consistently and create real projects.
+        Your progress matters more than your speed.
+    </p>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <a href="index.html" class="logo">Elevate<span>X</span></a>
+
+            <p>
+                A unified platform to explore skills, discover
+                opportunities and build a better future in technology.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="skills.html">Skills</a>
+            <a href="roadmaps.html">Roadmaps</a>
+            <a href="projects.html">Projects</a>
+            <a href="internships.html">Internships</a>
+            <a href="resources.html">Resources</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 ElevateX. Learn • Build • Grow.
+    </div>
+
+</footer>
+
+</body>
+</html>
